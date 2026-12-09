@@ -1,0 +1,46 @@
+[
+  { "id": "BK-1001", "name": "Sample Patient A", "phone": "01000000001", "lang": "ar",
+    "serviceAr": "فينير", "serviceEn": "veneers", "branchAr": "مدينة نصر", "branchEn": "Nasr City",
+    "whenAr": "٤ العصر", "whenEn": "4 PM", "startAt": "2026-12-11T18:00:00+02:00",
+    "status": "scheduled", "reminded": {} },
+
+  { "id": "BK-1002", "name": "Sample Patient B", "phone": "01000000002", "lang": "en",
+    "serviceAr": "تنظيف", "serviceEn": "cleaning", "branchAr": "المعادي", "branchEn": "Maadi",
+    "whenAr": "٨ مساءً", "whenEn": "8 PM", "startAt": "2026-12-10T20:00:00+02:00",
+    "status": "confirmed", "confirmedAt": "2026-12-10T12:00:00+02:00", "reminded": { "t24": true } },
+
+  { "id": "BK-1003", "name": "Sample Patient C", "phone": "01000000003", "lang": "ar",
+    "serviceAr": "تبييض", "serviceEn": "whitening", "branchAr": "مدينة نصر", "branchEn": "Nasr City",
+    "whenAr": "٨ مساءً", "whenEn": "8 PM", "startAt": "2026-12-10T20:00:00+02:00",
+    "status": "cancelled", "cancelledAt": "2026-12-10T09:00:00+02:00", "reminded": {} },
+
+  { "id": "BK-1004", "name": "Sample Patient D", "phone": "01000000004", "lang": "ar",
+    "serviceAr": "تقويم", "serviceEn": "braces", "branchAr": "المعادي", "branchEn": "Maadi",
+    "whenAr": "٥ العصر", "whenEn": "5 PM", "startAt": "2026-12-10T17:00:00+02:00",
+    "status": "no_show", "noShowMarkedAt": "2026-12-10T17:35:00+02:00", "reminded": { "t24": true, "t2": true } },
+
+  { "id": "BK-1005", "name": "Sample Patient E", "phone": "01000000005", "lang": "en",
+    "serviceAr": "تنظيف", "serviceEn": "cleaning", "branchAr": "المعادي", "branchEn": "Maadi",
+    "whenAr": "٥ العصر", "whenEn": "5 PM", "startAt": "2026-12-10T17:00:00+02:00",
+    "status": "attended", "arrivedAt": "2026-12-10T16:52:00+02:00", "reminded": { "t24": true, "t2": true } },
+
+  { "id": "BK-1006", "name": "Sample Patient F", "phone": "01000000006", "lang": "ar",
+    "serviceAr": "حشو", "serviceEn": "filling", "branchAr": "مدينة نصر", "branchEn": "Nasr City",
+    "whenAr": "٤ العصر", "whenEn": "4 PM", "startAt": "2026-12-10T16:00:00+02:00",
+    "status": "scheduled", "reminded": { "t24": true, "t2": true } },
+
+  { "id": "BK-1007", "name": "Sample Patient G", "phone": "01000000007", "lang": "en",
+    "serviceAr": "فينير", "serviceEn": "veneers", "branchAr": "مدينة نصر", "branchEn": "Nasr City",
+    "whenAr": "٦ مساءً", "whenEn": "6 PM", "startAt": "2026-12-11T18:00:00+02:00",
+    "status": "scheduled", "reminded": { "t24": true } },
+
+  { "id": "BK-1008", "name": "Sample Patient H", "phone": "01000000008", "lang": "ar",
+    "serviceAr": "كشف", "serviceEn": "consultation", "branchAr": "المعادي", "branchEn": "Maadi",
+    "whenAr": "٧ مساءً", "whenEn": "7 PM", "startAt": "2026-12-10T19:00:00+02:00",
+    "status": "scheduled", "reminded": {} },
+
+  { "id": "BK-1009", "name": "Sample Patient I", "phone": "01000000009", "lang": "en",
+    "serviceAr": "تبييض", "serviceEn": "whitening", "branchAr": "مدينة نصر", "branchEn": "Nasr City",
+    "whenAr": "١٠ صباحاً", "whenEn": "10 AM", "startAt": "2026-12-11T10:00:00+02:00",
+    "status": "cancelled", "cancelledAt": "2026-12-10T14:00:00+02:00", "reminded": { "t24": true } }
+]

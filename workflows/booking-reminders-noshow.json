@@ -1,0 +1,131 @@
+{
+  "name": "Booking reminders and no-show tracker (sample)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/15 * * * *"
+            }
+          ]
+        }
+      },
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -220,
+        0
+      ],
+      "id": "every-15-minutes"
+    },
+    {
+      "parameters": {
+        "jsCode": "// SAMPLE rows, synthetic. Replace this node with a Google Sheets or database node.\n// now is pinned so the sample output is the same on every run. In production, delete the\n// now key here and the next nodes fall back to the real clock.\nconst now = \"2026-12-10T18:00:00+02:00\";\nconst rows = [\n  { \"id\": \"BK-1001\", \"name\": \"Sample Patient A\", \"phone\": \"01000000001\", \"lang\": \"ar\",\n    \"serviceAr\": \"فينير\", \"serviceEn\": \"veneers\", \"branchAr\": \"مدينة نصر\", \"branchEn\": \"Nasr City\",\n    \"whenAr\": \"٤ العصر\", \"whenEn\": \"4 PM\", \"startAt\": \"2026-12-11T18:00:00+02:00\",\n    \"status\": \"scheduled\", \"reminded\": {} },\n\n  { \"id\": \"BK-1002\", \"name\": \"Sample Patient B\", \"phone\": \"01000000002\", \"lang\": \"en\",\n    \"serviceAr\": \"تنظيف\", \"serviceEn\": \"cleaning\", \"branchAr\": \"المعادي\", \"branchEn\": \"Maadi\",\n    \"whenAr\": \"٨ مساءً\", \"whenEn\": \"8 PM\", \"startAt\": \"2026-12-10T20:00:00+02:00\",\n    \"status\": \"confirmed\", \"confirmedAt\": \"2026-12-10T12:00:00+02:00\", \"reminded\": { \"t24\": true } },\n\n  { \"id\": \"BK-1003\", \"name\": \"Sample Patient C\", \"phone\": \"01000000003\", \"lang\": \"ar\",\n    \"serviceAr\": \"تبييض\", \"serviceEn\": \"whitening\", \"branchAr\": \"مدينة نصر\", \"branchEn\": \"Nasr City\",\n    \"whenAr\": \"٨ مساءً\", \"whenEn\": \"8 PM\", \"startAt\": \"2026-12-10T20:00:00+02:00\",\n    \"status\": \"cancelled\", \"cancelledAt\": \"2026-12-10T09:00:00+02:00\", \"reminded\": {} },\n\n  { \"id\": \"BK-1004\", \"name\": \"Sample Patient D\", \"phone\": \"01000000004\", \"lang\": \"ar\",\n    \"serviceAr\": \"تقويم\", \"serviceEn\": \"braces\", \"branchAr\": \"المعادي\", \"branchEn\": \"Maadi\",\n    \"whenAr\": \"٥ العصر\", \"whenEn\": \"5 PM\", \"startAt\": \"2026-12-10T17:00:00+02:00\",\n    \"status\": \"no_show\", \"noShowMarkedAt\": \"2026-12-10T17:35:00+02:00\", \"reminded\": { \"t24\": true, \"t2\": true } },\n\n  { \"id\": \"BK-1005\", \"name\": \"Sample Patient E\", \"phone\": \"01000000005\", \"lang\": \"en\",\n    \"serviceAr\": \"تنظيف\", \"serviceEn\": \"cleaning\", \"branchAr\": \"المعادي\", \"branchEn\": \"Maadi\",\n    \"whenAr\": \"٥ العصر\", \"whenEn\": \"5 PM\", \"startAt\": \"2026-12-10T17:00:00+02:00\",\n    \"status\": \"attended\", \"arrivedAt\": \"2026-12-10T16:52:00+02:00\", \"reminded\": { \"t24\": true, \"t2\": true } },\n\n  { \"id\": \"BK-1006\", \"name\": \"Sample Patient F\", \"phone\": \"01000000006\", \"lang\": \"ar\",\n    \"serviceAr\": \"حشو\", \"serviceEn\": \"filling\", \"branchAr\": \"مدينة نصر\", \"branchEn\": \"Nasr City\",\n    \"whenAr\": \"٤ العصر\", \"whenEn\": \"4 PM\", \"startAt\": \"2026-12-10T16:00:00+02:00\",\n    \"status\": \"scheduled\", \"reminded\": { \"t24\": true, \"t2\": true } },\n\n  { \"id\": \"BK-1007\", \"name\": \"Sample Patient G\", \"phone\": \"01000000007\", \"lang\": \"en\",\n    \"serviceAr\": \"فينير\", \"serviceEn\": \"veneers\", \"branchAr\": \"مدينة نصر\", \"branchEn\": \"Nasr City\",\n    \"whenAr\": \"٦ مساءً\", \"whenEn\": \"6 PM\", \"startAt\": \"2026-12-11T18:00:00+02:00\",\n    \"status\": \"scheduled\", \"reminded\": { \"t24\": true } },\n\n  { \"id\": \"BK-1008\", \"name\": \"Sample Patient H\", \"phone\": \"01000000008\", \"lang\": \"ar\",\n    \"serviceAr\": \"كشف\", \"serviceEn\": \"consultation\", \"branchAr\": \"المعادي\", \"branchEn\": \"Maadi\",\n    \"whenAr\": \"٧ مساءً\", \"whenEn\": \"7 PM\", \"startAt\": \"2026-12-10T19:00:00+02:00\",\n    \"status\": \"scheduled\", \"reminded\": {} },\n\n  { \"id\": \"BK-1009\", \"name\": \"Sample Patient I\", \"phone\": \"01000000009\", \"lang\": \"en\",\n    \"serviceAr\": \"تبييض\", \"serviceEn\": \"whitening\", \"branchAr\": \"مدينة نصر\", \"branchEn\": \"Nasr City\",\n    \"whenAr\": \"١٠ صباحاً\", \"whenEn\": \"10 AM\", \"startAt\": \"2026-12-11T10:00:00+02:00\",\n    \"status\": \"cancelled\", \"cancelledAt\": \"2026-12-10T14:00:00+02:00\", \"reminded\": { \"t24\": true } }\n];\nreturn rows.map((b) => ({ json: Object.assign({}, b, { now }) }));"
+      },
+      "name": "Sample bookings (replace me)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "sample-bookings-replace-me-"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Which reminders are due right now, and what each one says.\n// Two reminders per booking: one the day before, one two hours before.\n// Cancelled, attended and no-show bookings are never reminded.\n\nconst WINDOW_MS = 30 * 60 * 1000; // a reminder is due inside a 30 minute band, so a 15 minute schedule never misses or doubles\n\nfunction hoursUntil(startAt, nowISO) {\n  return (new Date(startAt).getTime() - new Date(nowISO).getTime()) / 3600000;\n}\n\nfunction text(b, kind) {\n  const ar = (b.lang || 'ar') === 'ar';\n  const when = ar ? b.whenAr : b.whenEn;\n  if (kind === '24h') {\n    return ar\n      ? 'أهلاً ' + b.name + '، فاكرينك بكره في ' + b.serviceAr + ' الساعة ' + when + ' في ' + b.branchAr + '. تحب تأكد الحضور؟ رد بـ ١ للتأكيد أو ٢ لتغيير الميعاد.'\n      : 'Hi ' + b.name + ', a reminder for tomorrow: ' + b.serviceEn + ' at ' + when + ' at ' + b.branchEn + '. Reply 1 to confirm or 2 to change the time.';\n  }\n  return ar\n    ? b.name + '، ميعادك بعد ساعتين (' + when + '). لو جاي قول ١، ولو محتاج تأجله قول ٢.'\n    : b.name + ', your appointment is in two hours (' + when + '). Reply 1 if you are coming, 2 to move it.';\n}\n\nfunction dueReminders(bookings, nowISO) {\n  const out = [];\n  for (const b of bookings) {\n    if (!b || !b.startAt) continue;\n    if (['cancelled', 'attended', 'no_show'].includes(b.status)) continue;\n    const h = hoursUntil(b.startAt, nowISO);\n    if (h < 0) continue;\n    const reminded = b.reminded || {};\n    if (!reminded.t24 && Math.abs(h - 24) <= WINDOW_MS / 3600000) {\n      out.push({ bookingId: b.id, kind: '24h', text: text(b, '24h') });\n      continue;\n    }\n    if (!reminded.t2 && Math.abs(h - 2) <= WINDOW_MS / 3600000) {\n      out.push({ bookingId: b.id, kind: '2h', text: text(b, '2h') });\n    }\n  }\n  return out;\n}\n\n\nconst rows = $input.all().map((i) => i.json);\nconst nowISO = $input.first()?.json?.now || new Date().toISOString();\nreturn dueReminders(rows, nowISO).map((r) => ({ json: r }));"
+      },
+      "name": "Due reminders",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "due-reminders"
+    },
+    {
+      "parameters": {
+        "jsCode": "// End of day: what actually happened to each booking, and the no-show rate that comes out of it.\n// A booking resolves when its start time plus the grace period has passed.\n\nconst GRACE_MIN = 30;\n\nfunction resolve(bookings, nowISO, graceMin) {\n  const grace = (graceMin == null ? GRACE_MIN : graceMin) * 60000;\n  const now = new Date(nowISO).getTime();\n  const res = { attended: [], noShow: [], cancelled: [], pending: [] };\n  for (const b of bookings) {\n    if (!b || !b.startAt) continue;\n    const start = new Date(b.startAt).getTime();\n    if (b.status === 'cancelled') { res.cancelled.push(b.id); continue; }\n    if (b.status === 'attended') { res.attended.push(b.id); continue; }\n    if (b.status === 'no_show') { res.noShow.push(b.id); continue; }\n    if (start + grace > now) { res.pending.push(b.id); continue; }\n    res.noShow.push(b.id);\n  }\n  return res;\n}\n\nfunction noShowRate(bookings, nowISO, graceMin) {\n  const r = resolve(bookings, nowISO, graceMin);\n  const expected = r.attended.length + r.noShow.length;\n  return expected ? Math.round((r.noShow.length / expected) * 1000) / 10 : null;\n}\n\nfunction byService(bookings, nowISO, graceMin) {\n  const r = resolve(bookings, nowISO, graceMin);\n  const seen = {};\n  for (const b of bookings) {\n    const key = b.serviceEn || b.serviceAr || 'other';\n    seen[key] = seen[key] || { service: key, attended: 0, noShow: 0 };\n    if (r.attended.includes(b.id)) seen[key].attended += 1;\n    if (r.noShow.includes(b.id)) seen[key].noShow += 1;\n  }\n  return Object.values(seen).map((s) => {\n    const expected = s.attended + s.noShow;\n    s.rate = expected ? Math.round((s.noShow / expected) * 1000) / 10 : null;\n    return s;\n  });\n}\n\n\nconst rows = $input.all().map((i) => i.json).filter((r) => r && r.startAt);\nconst nowISO = rows[0]?.now || new Date().toISOString();\nconst resolved = resolve(rows, nowISO);\nreturn [{ json: { resolved, noShowRate: noShowRate(rows, nowISO), byService: byService(rows, nowISO), now: nowISO } }];"
+      },
+      "name": "Resolve attendance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "resolve-attendance"
+    },
+    {
+      "parameters": {
+        "jsCode": "// What to do next with the bookings that went wrong.\n// A no-show gets one rebooking message, a late cancellation releases the slot to the waitlist.\n\nfunction followUpQueue(bookings, nowISO, opts) {\n  const hours = (opts && opts.noShowFollowUpHours) || 12;\n  const now = new Date(nowISO).getTime();\n  const out = [];\n  for (const b of bookings) {\n    const ar = (b.lang || 'ar') === 'ar';\n    if (b.status === 'no_show' && b.noShowMarkedAt && !b.followedUpAt) {\n      const age = (now - new Date(b.noShowMarkedAt).getTime()) / 3600000;\n      if (age <= hours) {\n        out.push({\n          bookingId: b.id,\n          action: 'rebook',\n          text: ar\n            ? 'وحشنا ناقصينك النهارده ' + b.name + '. تحب نحجزلك ميعاد تاني الأسبوع ده؟'\n            : 'We missed you today, ' + b.name + '. Would you like another appointment this week?',\n        });\n      }\n    }\n    if (b.status === 'cancelled' && b.cancelledAt && b.startAt) {\n      const lead = (new Date(b.startAt).getTime() - new Date(b.cancelledAt).getTime()) / 3600000;\n      if (lead <= 24 && !b.slotReleasedAt) {\n        out.push({ bookingId: b.id, action: 'fill_slot', text: 'Slot released, offer it to the waitlist: ' + (b.serviceEn || b.serviceAr) });\n      }\n    }\n  }\n  return out;\n}\n\n\nconst rows = $input.all().map((i) => i.json).filter((r) => r && r.startAt);\nconst nowISO = rows[0]?.now || new Date().toISOString();\nreturn followUpQueue(rows, nowISO).map((r) => ({ json: r }));"
+      },
+      "name": "Follow-up queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "follow-up-queue"
+    }
+  ],
+  "connections": {
+    "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "Sample bookings (replace me)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample bookings (replace me)": {
+      "main": [
+        [
+          {
+            "node": "Due reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Due reminders": {
+      "main": [
+        [
+          {
+            "node": "Resolve attendance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve attendance": {
+      "main": [
+        [
+          {
+            "node": "Follow-up queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "note": "Generated by build.js. Sample data only, no credentials."
+  }
+}
