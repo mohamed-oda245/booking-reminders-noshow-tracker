@@ -20,9 +20,10 @@ Import `workflows/booking-reminders-noshow.json` into n8n (Workflows, Import fro
 
 ## What the tests show
 
-`npm test` runs 13 checks and they all pass:
+`npm test` runs 14 checks and they all pass:
 
 - the workflow has unique node names, every connection points at a real node, there is a trigger, and no credentials are embedded anywhere in the JSON;
+- each of the three logic nodes is fed directly by the sample node, so none reads another node's output (an earlier version chained them, which would have starved the later nodes in n8n; the tests did not catch it because they ran each node on the sample rows);
 - the sample node returns all nine rows with a pinned clock;
 - at 18:00 exactly two reminders are due, the day-before one for an Arabic booking and the two-hour one for an English booking, and the text is in the right language;
 - a cancelled booking and a booking already reminded are not reminded again;
@@ -49,7 +50,7 @@ src/            the logic, plain JavaScript, no dependencies
   attendance.js attended / no-show / cancelled, plus the rates
   followup.js   the follow-up queue
 build.js        generates workflows/ from src/
-tests/run.js    13 checks, run with npm test
+tests/run.js    14 checks, run with npm test
 samples/        nine synthetic bookings
 demo/           the static demo page
 ```

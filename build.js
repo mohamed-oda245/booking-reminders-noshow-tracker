@@ -52,8 +52,6 @@ out('booking-reminders-noshow', wf('Booking reminders and no-show tracker (sampl
   followUpNode,
 ], {
   'Every 15 minutes': [['Sample bookings (replace me)']],
-  'Sample bookings (replace me)': [['Due reminders']],
-  'Due reminders': [['Resolve attendance']],
-  'Resolve attendance': [['Follow-up queue']],
+  'Sample bookings (replace me)': [['Due reminders', 'Resolve attendance', 'Follow-up queue']],
 }));
 console.log('built workflows/booking-reminders-noshow.json');

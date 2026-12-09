@@ -93,24 +93,12 @@
             "node": "Due reminders",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Due reminders": {
-      "main": [
-        [
+          },
           {
             "node": "Resolve attendance",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Resolve attendance": {
-      "main": [
-        [
+          },
           {
             "node": "Follow-up queue",
             "type": "main",

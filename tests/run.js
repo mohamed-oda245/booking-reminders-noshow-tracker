@@ -32,6 +32,13 @@ t('workflow: has a trigger and embeds no credentials', () => {
   assert.ok(!/"credentials"/.test(JSON.stringify(wf)));
 });
 
+t('workflow: the three logic nodes are each fed directly by the sample node, so none reads another node\'s output', () => {
+  const targets = wf.connections['Sample bookings (replace me)'].main[0].map((c) => c.node).sort();
+  assert.deepStrictEqual(targets, ['Due reminders', 'Follow-up queue', 'Resolve attendance']);
+  const fed = Object.values(wf.connections).flatMap((v) => v.main.flat().map((c) => c.node));
+  for (const n of targets) assert.strictEqual(fed.filter((x) => x === n).length, 1);
+});
+
 const sample = runCode('Sample bookings (replace me)', []);
 t('sample node returns every row with the pinned clock', () => {
   assert.strictEqual(sample.length, rows.length);
