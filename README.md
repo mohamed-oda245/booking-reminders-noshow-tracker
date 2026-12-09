@@ -2,7 +2,7 @@
 
 One n8n workflow that does three jobs a clinic actually needs: remind tomorrow's booking, find out who turned up, and chase the ones who did not.
 
-Live demo: **DEMO_URL**
+Live demo: [mohamed-oda245.github.io/booking-reminders-noshow-tracker/demo](https://mohamed-oda245.github.io/booking-reminders-noshow-tracker/demo/) - the same reminder, attendance and follow-up code running in the page, with the clock fixed at three points in the day.
 
 > **Sample data only.** The nine bookings in this repo are synthetic. There is no real clinic, no real patient, and the workflow file carries no credentials and calls nothing by itself.
 
