@@ -1,5 +1,7 @@
 # Booking reminders and no-show tracker
 
+[![tests](https://github.com/mohamed-oda245/booking-reminders-noshow-tracker/actions/workflows/tests.yml/badge.svg)](https://github.com/mohamed-oda245/booking-reminders-noshow-tracker/actions/workflows/tests.yml)
+
 One n8n workflow that does three jobs a clinic actually needs: remind tomorrow's booking, find out who turned up, and chase the ones who did not.
 
 Live demo: [mohamed-oda245.github.io/booking-reminders-noshow-tracker/demo](https://mohamed-oda245.github.io/booking-reminders-noshow-tracker/demo/) - the same reminder, attendance and follow-up code running in the page, with the clock fixed at three points in the day.
@@ -17,6 +19,8 @@ Live demo: [mohamed-oda245.github.io/booking-reminders-noshow-tracker/demo](http
 | Follow-up | `Follow-up queue` | A no-show gets one rebooking message. A cancellation with less than 24 hours' notice releases the slot for the waitlist. |
 
 Import `workflows/booking-reminders-noshow.json` into n8n (Workflows, Import from File), replace the sample node, and add your send step (Gmail, Slack, WhatsApp Cloud API) after `Due reminders` and `Follow-up queue`.
+
+`.github/workflows/tests.yml` rebuilds the workflow JSON and runs the 14 checks on every push. The suite was shown to fail before the badge went up: moving the day-before reminder from a 24 hour window to a 12 hour one produced only BK-1002:2h where BK-1001:24h and BK-1002:2h were expected.
 
 ## What the tests show
 
